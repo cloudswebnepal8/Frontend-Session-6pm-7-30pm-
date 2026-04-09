@@ -1,0 +1,54 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+function Login() {
+    const [data, setData] = useState({
+        email: "",
+        password: ""
+    })
+
+    const handleChange = (e) => {
+        setData({ ...data, [e.target.name]: e.target.value })
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (!data.email || !data.password) {
+            alert("Please fill out all fields");
+            return;
+        }
+
+        setData({
+            email: "",
+            password: ""
+        })
+
+
+
+        alert("Login successful");
+    }
+    return (
+
+        <div className="bg-green-300 px-4 flex items-center justify-center min-h-screen">
+            <div className="w-full max-w-xl p-8 bg-white rounded-2xl mt-25 mb-10">
+                <h2 className="font-bold text-center text-3xl text-green-400 mb-2">Login</h2>
+
+                <form className="space-y-4 mt-8" onSubmit={handleSubmit}>
+                    <input type="email" value={data.email} placeholder="Email Address" name="email" onChange={handleChange} className="w-full px-4 py-3 rounded-xl border  border-gray-300 text-gray-700 hover:border-green-400" />
+                    <input type="password" value={data.password} placeholder="Password" name="password" onChange={handleChange} className="w-full px-4 py-3 rounded-xl border  border-gray-300 text-gray-700 hover:border-green-400" />
+
+                    <button type="submit" className="bg-green-500    w-full py-3 rounded-lg text-white font-bold hover:bg-blue-500 transition duration-500 ease-in-out">Login</button>
+
+                    <p className='text-center p-2'>Don't have an account?
+                        <Link to="/signup" className="text-green-500 hover:underline">Signup</Link>
+                    </p>
+                </form>
+
+
+            </div>
+        </div>
+
+    )
+}
+
+export default Login
