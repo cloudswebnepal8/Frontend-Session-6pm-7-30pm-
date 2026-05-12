@@ -85,7 +85,7 @@ export default function Home() {
 
                 
 
-                    <p className="text-sm md:text-xl text-gray-600 text-justify mt-2 ml-2">
+                    <p className="text-sm md:text-xl text-justify mt-2 ml-2 text-green-500">
                         Discover beautiful indoor and outdoor plants that brings life, freshness and calm to your spaces and environment.Each plant is carefully nurtures to thrive in your home to enhacne natural beauty.
                     </p>
 

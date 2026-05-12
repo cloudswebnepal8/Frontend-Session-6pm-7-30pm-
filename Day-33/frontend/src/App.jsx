@@ -15,7 +15,6 @@ function App() {
   const addToCart = (item) => {
     setCartItems([...cartItems, item]);
   };
-  
   return (
     <>
       <Navbar />
